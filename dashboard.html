@@ -1,0 +1,242 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"/>
+</head>
+<body class="bg-gray-100">
+
+  <nav class="bg-blue-900">
+    <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
+      <a href="#" class="flex items-center space-x-3">
+        <img src="./bank-icon-3-removebg-preview.png" class="h-8" alt="Logo" />
+        <span class="self-center text-2xl font-semibold text-white">Finora Bank</span>
+      </a>
+
+      <span id="welcomeMsg" class="text-white font-medium"></span>
+
+      <div class="justify-end hidden w-full md:flex md:w-auto md:order-1">
+        <ul class="flex space-x-2">
+          <li><a href="./index.html" class="text-white px-4 py-2"><i class="fa-solid fa-house-user"></i> Home</a></li>
+          <li><a href="#" onclick="logout()" class="text-white px-4 py-2">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+
+  <div class="max-w-5xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!- Deposit Card
+    <div class="bg-white shadow-lg rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">💰 Deposit</h2>
+      <input type="text" id="depositAmount" placeholder="Enter Amount"
+             class="w-full p-2 border rounded mb-3">
+      <input type="password" id="depositPassword" placeholder="Enter Password"
+             class="w-full p-2 border rounded mb-3">
+      <button onclick="deposit()" class="w-full bg-gray-300 text-white py-2 rounded hover:bg-gray-700">
+        Deposit
+      </button>
+      <p class="mt-3">Balance: <span id="balance">₹0</span></p>
+    </div>
+
+    <!- Withdraw Card -->
+    <!-- <div class="bg-white shadow-lg rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">🏧 Withdraw</h2>
+      <input type="text" id="withdrawAmount" placeholder="Enter Amount"
+             class="w-full p-2 border rounded mb-3">
+      <input type="password" id="withdrawPassword" placeholder="Enter Password"
+             class="w-full p-2 border rounded mb-3">
+      <button onclick="withdraw()" class="w-full bg-gray-300 text-white py-2 rounded hover:bg-gray-700">
+        Withdraw
+      </button>
+      <p class="mt-3">Balance: <span id="balance2">₹0</span></p>
+    </div> -->
+
+  <!-- </div> -->
+
+  <!-- Transaction History -->
+  <!-- <div class="max-w-5xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4">📜 Transaction History</h2>
+    <table class="w-full text-left">
+      <thead>
+        <tr class="bg-white">
+          <th class="p-2">Date</th>
+          <th class="p-2">Type</th>
+          <th class="p-2">Amount</th>
+          <th class="p-2">Balance</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable"></tbody>
+    </table>
+  </div> -->
+
+
+<!--   
+</body>
+</html>   -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"/>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-900 p-4 flex justify-between items-center text-white">
+    <h1 class="text-xl font-bold">EdgeBank</h1>
+    <div>
+      <span id="welcomeUser" class="mr-6"></span>
+      <a href="./index.html" class="mr-4"><i class="fa-solid fa-house-user"></i> Home</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Cards -->
+  <div class="max-w-5xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Deposit Card -->
+    <div class="bg-white shadow-lg rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">💰 Deposit</h2>
+      <input type="text" id="depositAmount" placeholder="Enter Amount"
+             class="w-full p-2 border rounded mb-3">
+      <input type="password" id="depositPassword" placeholder="Enter Password"
+             class="w-full p-2 border rounded mb-3">
+      <button onclick="deposit()" class="w-full bg-gray-300 text-white py-2 rounded hover:bg-gray-700">
+        Deposit
+      </button>
+      <p class="mt-3">Balance: <span id="balance">₹0</span></p>
+    </div>
+
+    <!-- Withdraw Card -->
+    <div class="bg-white shadow-lg rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">🏧 Withdraw</h2>
+      <input type="text" id="withdrawAmount" placeholder="Enter Amount"
+             class="w-full p-2 border rounded mb-3">
+      <input type="password" id="withdrawPassword" placeholder="Enter Password"
+             class="w-full p-2 border rounded mb-3">
+      <button onclick="withdraw()" class="w-full bg-gray-300 text-white py-2 rounded hover:bg-gray-700">
+        Withdraw
+      </button>
+      <p class="mt-3">Balance: <span id="balance2">₹0</span></p>
+    </div>
+
+  </div>
+
+  <!-- Transaction History -->
+  <div class="max-w-5xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-6">
+    <h2 class="text-xl font-semibold mb-4"><i class="fa-solid fa-clock-rotate-left mr-2 text-blue-600"></i> Transaction History</h2>
+    <table class="w-full text-left">
+      <thead>
+        <tr class="">
+          <th class="p-2">Date</th>
+          <th class="p-2">Type</th>
+          <th class="p-2">Amount</th>
+          <th class="p-2">Balance</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Get logged in user
+    const currentAccount = localStorage.getItem("currentAccount");
+    let userData = JSON.parse(localStorage.getItem(currentAccount));
+
+    if (!userData) {
+      alert("Please login first!");
+      window.location.href = "index.html";
+    }
+
+    // Ensure balance & history exist
+    if (!userData.Balance) userData.Balance = 0;
+    if (!userData.History) userData.History = [];
+
+    // Display name & balance
+    document.getElementById("welcomeUser").textContent = `Welcome, ${userData.Name}`;
+    updateBalance();
+    renderHistory();
+
+    function updateBalance() {
+      document.getElementById("balance").textContent = "₹" + userData.Balance;
+      document.getElementById("balance2").textContent = "₹" + userData.Balance;
+    }
+
+    function saveUser() {
+      localStorage.setItem(currentAccount, JSON.stringify(userData));
+    }
+
+    function addHistory(type, amount) {
+      const entry = {
+        date: new Date().toLocaleString(),
+        type,
+        amount,
+        balance: userData.Balance
+      };
+      userData.History.unshift(entry);
+      saveUser();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById("historyTable");
+      tbody.innerHTML = "";
+      userData.History.forEach(tx => {
+        tbody.innerHTML += `
+          <tr class="border-t">
+            <td class="p-2">${tx.date}</td>
+            <td class="p-2">${tx.type}</td>
+            <td class="p-2">₹${tx.amount}</td>
+            <td class="p-2">₹${tx.balance}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function deposit() {
+      const amount = Number(document.getElementById("depositAmount").value);
+      const pass = document.getElementById("depositPassword").value;
+
+      if (pass !== userData.Password) return alert("Incorrect password!");
+      if (amount <= 0) return alert("Enter valid amount!");
+
+      userData.Balance += amount;
+      saveUser();
+      addHistory("Deposit", amount);
+      updateBalance();
+      alert("Deposit successful!");
+    }
+
+    function withdraw() {
+      const amount = Number(document.getElementById("withdrawAmount").value);
+      const pass = document.getElementById("withdrawPassword").value;
+
+      if (pass !== userData.Password) return alert("Incorrect password!");
+      if (amount <= 0) return alert("Enter valid amount!");
+      if (amount > userData.Balance) return alert("Insufficient balance!");
+
+      userData.Balance -= amount;
+      saveUser();
+      addHistory("Withdraw", amount);
+      updateBalance();
+      alert("Withdrawal successful!");
+    }
+
+    function logout() {
+      localStorage.removeItem("currentAccount");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

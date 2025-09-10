@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="h-screen flex items-center justify-center bg-gray-100">
+
+  <div class="w-full max-w-sm p-4 bg-gray-100 border border-gray-200 rounded-lg shadow-sm sm:p-6 md:p-8 dark:bg-gray-800 dark:border-gray-700">
+    <form class="space-y-6" action="#">
+      <h5 class="text-xl font-medium text-gray-900 dark:text-white text-center">Login Here</h5>
+      
+
+
+      <div>
+        
+        <input type="text" id="account"
+               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 
+                      focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 
+                      dark:placeholder-gray-400 dark:text-white"
+               placeholder="Account Number" required />
+      </div>
+
+      <div>
+        
+        <input type="password" id="password" placeholder="Password"
+               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 
+                      focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 
+                      dark:placeholder-gray-400 dark:text-white"
+               required />
+      </div>
+
+    
+
+      <button type="button" onclick="loginHere()"
+              class="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none 
+                     focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center 
+                     dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+        Login
+      </button>
+
+      <div class="text-sm font-medium text-gray-500 dark:text-gray-300">
+        Don't have an account ?<a href="#" class="text-blue-700 hover:underline dark:text-blue-500">Register Here</a>
+      </div>
+    </form>
+  </div>
+
+
+
+  <script>
+ 
+  function loginHere() {
+  const searchaccount = document.getElementById("account").value;
+  const searchpassword = document.getElementById("password").value;
+
+  // Check if account exists in localStorage
+  if (searchaccount in localStorage) {
+    const userData = JSON.parse(localStorage.getItem(searchaccount));
+
+    // Match password
+    if (userData.Password === searchpassword) {
+        localStorage.setItem("currentAccount", searchaccount);
+      alert("Login successful ✅");
+      
+      window.location.href = "dashboard.html"
+    } else {
+      alert("Incorrect password ❌");
+    }
+  } else {
+    alert("Account not found ❌");
+  }
+}
+
+        
+   
+
+
+  </script>
+</body>
+</html>
